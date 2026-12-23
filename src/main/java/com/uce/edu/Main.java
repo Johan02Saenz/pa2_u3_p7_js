@@ -2,10 +2,10 @@ package com.uce.edu;
 
 import java.time.LocalDate;
 
-import com.uce.edu.application.PasaporteService;
-import com.uce.edu.application.PersonaService;
-import com.uce.edu.domain.model.Pasaporte;
-import com.uce.edu.domain.model.Persona;
+import com.uce.edu.application.ArchivoService;
+import com.uce.edu.application.HashService;
+import com.uce.edu.domain.model.Archivo;
+import com.uce.edu.domain.model.Hash;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -16,10 +16,10 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PersonaService personaService;
+    private ArchivoService archivoService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private HashService hashService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -29,28 +29,18 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("[Main] Funciono");
         System.out.println("----------------------------------------------------------");
-        // persona sin pasaporte
-        Persona p1 = new Persona();
-        p1.setNombre("Johan");
-        p1.setCedula("1234567890");
-       // this.personaService.insertar(p1);
-        // persona con pasaporte
-        Persona p2 = new Persona();
-        p2.setNombre("Ernesto");
-        p2.setCedula("1234567891");
-      //  this.personaService.insertar(p2);
 
-        Pasaporte pst = new Pasaporte();
-        pst.setFechaEmision(LocalDate.now());
-        pst.setNumero("123456");
-        pst.setPersona(p2);
-       // this.pasaporteService.insertar(pst);
+        Archivo arch = new Archivo();
+        arch.setNombre("Logs.txt");
+        arch.setFechaCreacion(LocalDate.now());
+        arch.setTamanioMB(505.0);
+        this.archivoService.insertar(arch);
 
-
-        System.out.println(this.personaService.buscarPorId(2).toString());
-        System.out.println("----------------------------------------------------------");
-        System.out.println(this.pasaporteService.buscarPorId(1).toString());
-        
+        Hash hs = new Hash();
+        hs.setAlgoritmo("SHA256");
+        hs.setCodigo(Integer.toString(arch.hashCode()));
+        hs.setArchivo(arch);
+        this.hashService.insertar(hs);
         return 0;
     }
 
