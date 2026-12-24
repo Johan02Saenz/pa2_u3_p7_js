@@ -2,10 +2,10 @@ package com.uce.edu;
 
 import java.time.LocalDate;
 
-import com.uce.edu.application.PasaporteService;
-import com.uce.edu.application.PersonaService;
-import com.uce.edu.domain.model.Pasaporte;
-import com.uce.edu.domain.model.Persona;
+import com.uce.edu.application.ClienteService;
+import com.uce.edu.application.PedidoService;
+import com.uce.edu.domain.model.Cliente;
+import com.uce.edu.domain.model.Pedido;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -16,10 +16,10 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PersonaService personaService;
+    private PedidoService pedidoService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private ClienteService clienteService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -29,21 +29,19 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("[Main] Funciono");
         System.out.println("----------------------------------------------------------");
-      
-        Persona p2 = new Persona();
-        p2.setNombre("Ernesto");
-        p2.setCedula("1234567891");
-        this.personaService.insertar(p2);
 
-        Pasaporte pst = new Pasaporte();
-        pst.setFechaEmision(LocalDate.now());
-        pst.setNumero("123456");
-        pst.setPersona(p2);
-        this.pasaporteService.insertar(pst);
+        Cliente clt = new Cliente();
+        clt.setCedula("1234567890");
+        clt.setNombre("Johan");
+        this.clienteService.insertar(clt);
 
-        Pasaporte pst2 = this.pasaporteService.buscarPorId(1);
-        System.out.println(pst2.getNumero());
-        System.out.println(pst2.getFechaEmision());
+        for (int i = 0; i < 3; i++) {
+            Pedido p = new Pedido();
+            p.setNumero("1234"+i);
+            p.setFecha(LocalDate.now());
+            p.setCliente(clt);
+            this.pedidoService.insertar(p);
+        }
 
         return 0;
 
